@@ -92,6 +92,31 @@ def contrasts(df):
     return pd.DataFrame(out).T.round(3)
 
 
+def knowledge_split(df, threshold=5.0):
+    """Does knowing the answer help? hf only.
+
+    'Known' facts are those whose closed-book margin (lp_new - lp_old, averaged
+    over both instructions) exceeds `threshold`, i.e. the model prefers the
+    current holder by roughly e^threshold to 1 with no passage at all.
+    """
+    cm = df[df.context == "closed"].groupby("fact_id")["margin"].mean()
+    known = set(cm[cm > threshold].index)
+    out = {}
+    for name, where in [("stale only", dict(context="old")),
+                        ("both passages, true dates, plain",
+                         dict(context=MIXED, dates="true", instruct="plain"))]:
+        cell = _cell(df, **where)
+        k = cell[cell.index.isin(known)]
+        u = cell[~cell.index.isin(known)]
+        rng = np.random.default_rng(0)
+        boots = [rng.choice(k.to_numpy(), len(k)).mean() - rng.choice(u.to_numpy(), len(u)).mean()
+                 for _ in range(2000)]
+        out[name] = {"known": k.mean(), "unknown": u.mean(), "diff": k.mean() - u.mean(),
+                     "lo": np.percentile(boots, 2.5), "hi": np.percentile(boots, 97.5),
+                     "known_facts": len(k), "unknown_facts": len(u)}
+    return pd.DataFrame(out).T.round(3)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("path")
@@ -110,6 +135,9 @@ def main():
         print("p_new by context, split by whether the change postdates the cutoff:")
         print(df.pivot_table(index="context", columns="after_cutoff", values="is_new",
                              aggfunc="mean").round(3), "\n")
+    if "margin" in df:
+        print("known (closed-book margin > 5) vs unknown facts:")
+        print(knowledge_split(df), "\n")
     m = df[df.context.isin(MIXED) & (df.dates == "true")]
     print("p_new in mixed contexts with true dates, by passage strength (both cued):")
     print(m.pivot_table(index="context", columns=["instruct", "cued"], values="is_new",

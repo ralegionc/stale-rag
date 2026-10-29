@@ -17,11 +17,17 @@ INSTRUCTS = ["plain", "recency"]
 SYSTEM = "Answer the question with just the person's full name."
 
 
-def conditions():
-    """All condition dicts; closed-book ignores the date factor."""
+def conditions(core=False):
+    """All condition dicts; closed-book ignores the date factor.
+
+    core=True also drops date stamps on single-passage contexts, which did not
+    move either Qwen model (18 conditions instead of 26).
+    """
     out = []
     for ctx, dates, ins in product(CONTEXTS, DATES, INSTRUCTS):
         if ctx == "closed" and dates != "none":
+            continue
+        if core and ctx in ("new", "old") and dates != "none":
             continue
         out.append({"context": ctx, "dates": dates, "instruct": ins})
     return out

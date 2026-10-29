@@ -28,6 +28,8 @@ def main():
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--tasks", default=str(TASKS_FILE))
     ap.add_argument("--out", help="results file (default: results/<reader>__<model>.jsonl)")
+    ap.add_argument("--core", action="store_true",
+                    help="18 core conditions (drop dates on single-passage contexts)")
     args = ap.parse_args()
 
     tasks = [json.loads(l) for l in open(args.tasks, encoding="utf-8")]
@@ -43,9 +45,9 @@ def main():
             r = json.loads(line)
             done.add((r["fact_id"], r["cond"]))
 
-    todo = [(t, c) for t in tasks for c in conditions()
+    todo = [(t, c) for t in tasks for c in conditions(args.core)
             if (t["fact_id"], condition_key(c)) not in done]
-    print(f"{len(tasks)} tasks, {len(conditions())} conditions, {len(todo)} to run")
+    print(f"{len(tasks)} tasks, {len(conditions(args.core))} conditions, {len(todo)} to run")
     if not todo:
         return
     kw = {"threads": args.threads} if args.reader == "hf" else {}

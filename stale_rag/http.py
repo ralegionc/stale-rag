@@ -18,6 +18,8 @@ MIN_INTERVAL = 1.0
 # Rebuild from the cache alone (e.g. after changing extraction rules while
 # rate-limited); facts that would need a new request are dropped.
 OFFLINE = os.environ.get("STALE_RAG_OFFLINE") == "1"
+# Skip the on-disk cache entirely (it grows to ~0.5 GB for a full build).
+NO_CACHE = os.environ.get("STALE_RAG_NO_CACHE") == "1"
 
 _session = None
 _lock = threading.Lock()
@@ -26,6 +28,9 @@ _last = 0.0
 
 def session():
     global _session
+    if _session is None and NO_CACHE:
+        _session = requests.Session()
+        _session.headers["User-Agent"] = USER_AGENT
     if _session is None:
         CACHE.mkdir(parents=True, exist_ok=True)
         _session = requests_cache.CachedSession(
@@ -39,7 +44,7 @@ def _get(url, params):
     """Serve from cache if possible; otherwise wait for our turn on the wire."""
     global _last
     s = session()
-    if s.cache.contains(request=s.prepare_request(requests.Request("GET", url, params=params))):
+    if not NO_CACHE and s.cache.contains(request=s.prepare_request(requests.Request("GET", url, params=params))):
         return s.get(url, params=params, timeout=90)
     if OFFLINE:
         raise LookupError(f"not cached and STALE_RAG_OFFLINE is set: {url}")
@@ -64,7 +69,8 @@ def get_json(url, params, retries=8):
             try:
                 return r.json()
             except ValueError:  # WDQS streams a stack trace into the body on timeout
-                session().cache.delete(urls=[r.url])
+                if not NO_CACHE:
+                    session().cache.delete(urls=[r.url])
                 time.sleep(min(2 ** attempt * 5, 120))
                 continue
         if r.status_code in (429, 500, 502, 503, 504):

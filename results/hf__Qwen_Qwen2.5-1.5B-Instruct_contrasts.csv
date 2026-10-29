@@ -1,0 +1,8 @@
+,diff,lo,hi,facts
+stale override (plain),0.859,0.792,0.92,109.0
+order effect (plain),0.173,0.12,0.23,300.0
+date effect (plain),0.015,0.003,0.028,300.0
+stale override (recency),0.852,0.778,0.917,108.0
+order effect (recency),0.04,-0.017,0.097,300.0
+date effect (recency),0.083,0.062,0.107,300.0
+"recency instruction, mixed, true dates",0.048,0.025,0.073,300.0
