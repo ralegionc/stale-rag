@@ -5,6 +5,6 @@ tqdm
 torch
 transformers
 pytest
+scipy>=1.11
 # optional, for --reader claude
 anthropic
-scipy>=1.11
