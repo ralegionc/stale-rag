@@ -7,3 +7,4 @@ transformers
 pytest
 # optional, for --reader claude
 anthropic
+scipy>=1.11
