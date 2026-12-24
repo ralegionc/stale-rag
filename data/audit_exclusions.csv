@@ -1,0 +1,24 @@
+fact_id,reason,subject,role,recorded_current,recorded_old
+P169_Q190464,wrong_person,HSBC,chief executive officer,Noel Quinn,John Flint
+P35_Q766,wrong_person,Jamaica,head of state,Charles III,Elizabeth II
+P35_Q851,wrong_person,Saudi Arabia,head of state,Salman bin Abdulaziz Al Saud,Abdullah of Saudi Arabia
+P35_Q878,wrong_person,United Arab Emirates,head of state,Mohammed Bin Zayed Al Nahyan,Khalifa bin Zayed Al Nahyan
+P488_Q28958341,wrong_person,Expo 2025,chairperson,Shigeru Ishiba,"Fumihito, Crown Prince of Japan"
+P6_Q1032,wrong_person,Niger,head of government,Ali Lamine Zeine,Ouhoumoudou Mahamadou
+P6_Q1199,wrong_person,Hesse,head of government,Boris Rhein,Volker Bouffier
+P6_Q157137,wrong_person,Kryvyi Rih,head of government,Yurii Vilkul,Konstantin Pavlov
+P6_Q16868,wrong_person,Laredo,head of government,Victor Treviño,Pete Saenz
+P6_Q1741,wrong_person,Vienna,head of government,Dr. Michael Ludwig,Michael Häupl
+P6_Q26253,wrong_person,Madeira,head of government,Miguel Albuquerque,Alberto João Jardim
+P6_Q43233,wrong_person,Espírito Santo,head of government,Renato Casagrande,Paulo Hartung
+P6_Q902,wrong_person,Bangladesh,head of government,Tarique Rahman,Muhammad Yunus
+P6_Q928,wrong_person,Philippines,head of government,Bongbong Marcos,Rodrigo Duterte
+P6_Q962,wrong_person,Benin,head of government,Patrice Talon,Lionel Zinsou
+P6_Q36687,outdated,Victoria,head of government,Jacinta Allan,Daniel Andrews
+P6_Q24861,outdated,Albany,head of government,Kathy Sheehan,Gerald Jennings
+P6_Q138578,outdated,Hoboken,head of government,Ravinder Bhalla,Dawn Zimmer
+P169_Q190464,outdated,HSBC,chief executive officer,Noel Quinn,John Flint
+P169_Q2298325,outdated,Boston Dynamics,chief executive officer,Robert Playter,Marc Raibert
+P169_Q625713,outdated,BHP Group,chief executive officer,Mike Henry,Andrew Mackenzie
+P286_Q18744,outdated,West Bromwich Albion F.C.,head coach,Ryan Mason,Tony Mowbray
+P286_Q18380286,outdated,Los Angeles FC,head coach,Steve Cherundolo,Bob Bradley

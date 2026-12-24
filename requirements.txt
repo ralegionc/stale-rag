@@ -6,5 +6,8 @@ torch
 transformers
 pytest
 scipy>=1.11
+matplotlib             # figures
+tabulate               # results/audit_clean.md
+sentence-transformers  # dense retriever
 # optional, for --reader claude
 anthropic

@@ -101,3 +101,13 @@ def test_sentences_keep_initials_together():
     text = "The bank is led by C. S. Venkatakrishnan. He took over in 2021. Dr. Lee advises."
     assert sentences(text) == ["The bank is led by C. S. Venkatakrishnan.",
                                "He took over in 2021.", "Dr. Lee advises."]
+
+
+def test_strict_match_rejects_a_namesake():
+    paras = ["The city was besieged under Emperor Ludwig in the winter of 1327, and its walls were rebuilt afterwards by the guilds."]
+    avoid = name_patterns(["Michael Haupl"])
+    assert find_passage(paras, name_patterns(["Michael Ludwig"]), avoid)[0]       # the old behaviour
+    assert find_passage(paras, name_patterns(["Michael Ludwig", "Ludwig"], strict=True), avoid)[0] is None
+    full, short = name_patterns(["Michael Ludwig"], strict=True)
+    assert full.search("Mayor Michael Ludwig said") and short.search("M. Ludwig said") and short.search("Michael K. Ludwig said")
+    assert name_patterns(["Tite"], strict=True)[0].search("Tite was appointed")   # known by one word

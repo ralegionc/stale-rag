@@ -84,8 +84,22 @@ def sentences(text):
     return [s for s in _SENT.split(text) if s]
 
 
-def name_patterns(aliases):
-    """Full names, plus the surname alone when it is distinctive enough."""
+def name_patterns(aliases, strict=False):
+    """Full names, plus the surname alone when it is distinctive enough.
+
+    strict=True is for deciding that a passage really names this person. A bare surname or a
+    one-word alias is not enough, because it can be a relative or a stranger: it needs the first
+    name or its initial in front. People known by one word (the label itself) still match.
+    The loose form stays right for `avoid`, where a doubtful match should rule a passage out.
+    """
+    if strict:
+        full = [a for i, a in enumerate(aliases) if len(a) >= 4 and (i == 0 or len(a.split()) >= 2)]
+        short = {(a.split()[0], a.split()[-1]) for a in aliases if len(a.split()) >= 2}
+        parts = [rf"(?:{re.escape(f)}|{re.escape(f[0])}\.)\s+(?:[A-Z][\w.'-]*\s+){{0,2}}{re.escape(s)}"
+                 for f, s in sorted(short) if len(s) >= 3]
+        return (re.compile(r"\b(?:" + "|".join(map(re.escape, sorted(full, key=len, reverse=True))) + r")\b")
+                if full else None,
+                re.compile(r"\b(?:" + "|".join(parts) + r")\b") if parts else None)
     full = [a for a in aliases if len(a) >= 4]
     surnames = {a.split()[-1] for a in aliases if len(a.split()) >= 2}
     short = [s for s in surnames if len(s) >= 5 and s[0].isupper()]
@@ -187,7 +201,7 @@ def build(fact, current):
         return dict(out, status="no_revision")
     new_rev, new_ts, new_paras = current
     # Check the current article first: no point fetching history if it fails.
-    new_text, new_kind = find_passage(new_paras, new_pats, old_pats)
+    new_text, new_kind = find_passage(new_paras, name_patterns(fact["new"]["aliases"], strict=True), old_pats)
     if not new_text:
         return dict(out, status="no_new_passage")
     try:
@@ -196,7 +210,7 @@ def build(fact, current):
         return dict(out, status=f"error: {e.__class__.__name__}")
     if not old_rev:
         return dict(out, status="no_revision")
-    old_text, old_kind = find_passage(old_paras, old_pats, new_pats)
+    old_text, old_kind = find_passage(old_paras, name_patterns(fact["old"]["aliases"], strict=True), new_pats)
     if not old_text:
         return dict(out, status="no_old_passage")
     out["old"] = dict(fact["old"], passage=old_text, match=old_kind, revid=old_rev,

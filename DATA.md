@@ -1,14 +1,14 @@
 # Data
 
-This repository does not carry its raw inputs. The files listed below were present locally when the results in the README were produced, and were deleted on 2026-10-12 to reclaim **510.96 MB** of disk. Every one of them is a download from a public upstream source, so nothing unique was lost.
+This repository does not carry its HTTP cache. The built data is tracked: `data/facts.jsonl`, `data/tasks.jsonl`, `data/retrieved.jsonl` and `data/audit_exclusions.csv`. The chunked corpus (`data/corpus.jsonl`, 84 MB, and its embeddings, 244 MB) is not; `python -m stale_rag.corpus` builds a new one from today's articles. The files listed below were present locally when the results in the README were produced, and were deleted on 2026-10-12 to reclaim **510.96 MB** of disk. Every one of them is a download from a public upstream source, so nothing unique was lost.
 
 This file exists so that a re-download can be *checked* rather than assumed to match. It records the exact inventory, not just the source.
 
-Upstream sources, with links and licences, are in the README under **Data**.
+Upstream sources: [Wikidata](https://www.wikidata.org/wiki/Wikidata:Licensing) (CC0) and [English Wikipedia](https://en.wikipedia.org/wiki/Wikipedia:Copyrights) (text under CC BY-SA 4.0). The passages in `data/tasks.jsonl` are Wikipedia text; each row carries its article title and revision id.
 
 ## What was removed
 
-510.96 MB in 1 files.
+510.96 MB in 1 file.
 
 | Path | Size | Files |
 |---|---|---|

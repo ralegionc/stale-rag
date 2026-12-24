@@ -3,7 +3,7 @@
 # Resumable: rerun after an interruption and finished rows are skipped.
 set -e
 cd "$(dirname "$0")"
-export HF_HUB_OFFLINE=1 PYTHONIOENCODING=utf-8
+export PYTHONIOENCODING=utf-8   # set HF_HUB_OFFLINE=1 yourself once the models are cached
 python -u -m stale_rag.run --reader hf --model Qwen/Qwen2.5-0.5B-Instruct --threads 6
 python -u -m stale_rag.run --reader hf --model Qwen/Qwen2.5-1.5B-Instruct --threads 6 --limit 300
 echo "ALL DONE"
